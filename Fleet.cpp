@@ -154,6 +154,7 @@ void Fleet::displayAll() const {
     while (curr != nullptr) {
         curr->unit->display();
         curr = curr->next;
+        cout <<"\n"<<end1; //add a newline between units for readability
     } 
 }
 
