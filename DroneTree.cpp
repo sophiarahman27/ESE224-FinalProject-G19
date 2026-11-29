@@ -15,7 +15,7 @@ DroneTree::~DroneTree() { destroy(root); }
 
 void DroneTree::destroy(TreeNode* node)
 {
-    // TODO: delete every node (post-order)
+    //deletes every node in post-order
     if(node == nullptr){
         return;
     }
@@ -33,7 +33,8 @@ bool DroneTree::insert(DeliveryUnit* u)
 
 bool DroneTree::insertHelper(TreeNode*& node, DeliveryUnit* u)
 {
-    // TODO: smaller IDs left, larger right; false on a duplicate
+    //inserts u into the subtree rooted at node.
+    //found an empty spot, so new node is created here
     if (node == nullptr)
     {
         node = new TreeNode;
@@ -45,15 +46,17 @@ bool DroneTree::insertHelper(TreeNode*& node, DeliveryUnit* u)
 
     int id = u->getID();
     int nodeID = node->unit->getID();
-
+    //duplicate ID: do not insert
     if (id == nodeID)
     {
         return false;
     }
+    //smaller ID: continue in the left subtree
     if (id < nodeID)
     {
         return insertHelper(node->left, u);
     }
+    //larger ID: continue in the right subtree
     return insertHelper(node->right, u);
 }
 
@@ -65,23 +68,25 @@ DeliveryUnit* DroneTree::search(int id, int& comparisons) const
 
 DeliveryUnit* DroneTree::searchHelper(TreeNode* node, int id, int& comparisons) const
 {
-    // TODO: one comparison per node examined
+    //searches the subtree rooted at node for the given ID and counts one comparison for every node examined
      if (node == nullptr)
     {
         return nullptr;
     }
 
-    comparisons++;
+    comparisons++; 
     int nodeID = node->unit->getID();
-
+    //found the unit
     if (id == nodeID)
     {
         return node->unit;
     }
+    //smaller ID: continue in the left subtree
     if (id < nodeID)
     {
         return searchHelper(node->left, id, comparisons);
     }
+    //larger ID: continue in the right subtree
     return searchHelper(node->right, id, comparisons);
 }
 
@@ -93,7 +98,7 @@ bool DroneTree::remove(int id)
 
 bool DroneTree::removeHelper(TreeNode*& node, int id)
 {
-    // TODO: three cases; two children -> in-order successor
+    //removes the node with the given ID from the subtree rooted at node.
     if (node == nullptr)
     {
         return false;
@@ -109,7 +114,6 @@ bool DroneTree::removeHelper(TreeNode*& node, int id)
     {
         return removeHelper(node->right, id);
     }
-
     //only right child
     if (node->left == nullptr)
     {
@@ -118,7 +122,6 @@ bool DroneTree::removeHelper(TreeNode*& node, int id)
         delete temp;
         return true;
     }
-
     //only left child
     if (node->right == nullptr)
     {
@@ -127,7 +130,6 @@ bool DroneTree::removeHelper(TreeNode*& node, int id)
         delete temp;
         return true;
     }
-
     //two children -> in-order successor
     TreeNode* successor = node->right;
     while (successor->left != nullptr)
@@ -188,7 +190,7 @@ int DroneTree::height() const { return heightHelper(root); }
 
 int DroneTree::heightHelper(TreeNode* node) const
 {
-    // TODO: empty tree 0, one node 1
+    //returns the height of the subtree rooted at node: an empty tree is 0 and a single node is 1
     if (node == nullptr)
     {
         return 0;

@@ -11,7 +11,7 @@ HeavyDrone::HeavyDrone() : DeliveryUnit() {}
 HeavyDrone::HeavyDrone(const string& n, int id, const string& m, double b, double p, int x, int y, const string& s)
     : DeliveryUnit()
 {
-    // TODO: set every member through its mutator (Section 3.3)
+    //sets every member through its mutator
     setName(n); 
     setID(id);
     setModel(m);
@@ -24,7 +24,7 @@ HeavyDrone::HeavyDrone(const string& n, int id, const string& m, double b, doubl
 
 bool HeavyDrone::setModel(const string& m)
 {
-    // TODO: valid only when m is Hauler
+    //valid only when m is Hauler
     if(m == "Hauler"){ 
         model = m;
         return true;
@@ -36,7 +36,7 @@ bool HeavyDrone::setModel(const string& m)
 
 double HeavyDrone::batteryNeeded(int x, int y, double weight) const
 {
-    // TODO: distance x HEAVY_BATTERY_PER_UNIT x (1 + HEAVY_PAYLOAD_FACTOR x weight)
+    //calculates the battery needed
     return distanceTo(x, y) * HEAVY_BATTERY_PER_UNIT * (1 + HEAVY_PAYLOAD_FACTOR * weight);
 }
 

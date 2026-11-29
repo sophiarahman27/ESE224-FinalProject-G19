@@ -1,6 +1,6 @@
 // Fleet.h
 // ESE 224 Fall 2026 Final Project (Part II) starter code
-// Team members: TODO
+// Team members: Nafisa Patwary and Sophia Rahman
 
 #ifndef FLEET_H
 #define FLEET_H
