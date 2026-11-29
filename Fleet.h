@@ -10,6 +10,7 @@
 #include "Order.h"
 #include "Queue.h"
 #include "Stack.h"
+#include "PriorityQueue.h"
 #include <string>
 using namespace std;
 
@@ -60,6 +61,8 @@ public:
     int pendingCount() const;
     int retryCount() const;
     int historyCount() const;
+    void rebuildBalancedTree();                    // bonus 1: rebuild BST to minimum height
+    void processPriority(const string& logFile);   // bonus 2: dispatch pending orders heaviest first
 };
 
 #endif

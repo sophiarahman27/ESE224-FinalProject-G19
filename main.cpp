@@ -122,7 +122,10 @@ void showMenu()
          << "10. Recharge all charging units" << endl
          << "11. Retry failed orders" << endl
          << "12. Fleet status summary" << endl
-         << "13. Write fleet to file" << endl
+        << "13. Write fleet to file" << endl
+        //BONUS BONUS BONUS
+         << "14. Rebuild balanced ID tree" << endl
+         << "15. Process pending orders (priority: heaviest first)" << endl
          << " 0. Quit" << endl;
 }
 
@@ -292,6 +295,14 @@ int main()
         case 13: // write the fleet to a file
             fleet.writeFleetToFile("fleet_output.txt");
             cout << "Fleet written to fleet_output.txt" << endl;
+            break;
+
+        case 14: // bonus 1: rebuild the BST index to minimum height and print the new height
+            fleet.rebuildBalancedTree();
+            break;
+
+        case 15: // bonus 2: process pending orders in descending order of weight and print how many were completed
+            fleet.processPriority(LOG_FILE);
             break;
 
         case 0: // quit

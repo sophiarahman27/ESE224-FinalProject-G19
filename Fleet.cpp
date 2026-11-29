@@ -451,6 +451,84 @@ void Fleet::retryFailed(const string& logFile)
     processPending(logFile);
 }
 
-int Fleet::pendingCount() const { return pending.size(); }
-int Fleet::retryCount() const { return retry.size(); }
-int Fleet::historyCount() const { return history.size(); }
+int Fleet::pendingCount() const { 
+    return pending.size(); 
+}
+int Fleet::retryCount() const { 
+    return retry.size(); 
+}
+int Fleet::historyCount() const { 
+    return history.size(); 
+}
+
+
+// bonus 1: rebuilds the BST index to minimum height
+void Fleet::rebuildBalancedTree() {
+    index.rebuildBalanced();
+    cout << "ID tree rebuilt. New height: " << index.height() << endl;
+}
+
+// bonus 2: processes pending orders in descending order of weight using a max-heap PriorityQueue
+void Fleet::processPriority(const string& logFile) {
+    // move all pending orders into the priority queue (heaviest on top)
+    PriorityQueue<Order> pq;
+    Order ord; // temporary variable to hold dequeued orders
+    while (pending.dequeue(ord)) {
+        pq.push(ord);
+    }
+
+    int totalProcessed = 0;
+    int assignedCount = 0;
+    int retryMovedCount = 0;
+    double totalDistance = 0.0;
+
+    //pop orders from the priority queue and attempt to assign them to the nearest available unit
+    while (pq.pop(ord)) {
+        totalProcessed++;
+        DeliveryUnit* unit = findNearestAvailable(ord.x, ord.y, ord.weight);
+
+        if (unit != nullptr) {
+            // save unit's state before delivery for undo functionality
+            DispatchRecord rec{
+                ord,
+                unit->getID(),
+                unit->getBattery(),
+                unit->getPosition(0),
+                unit->getPosition(1),
+                unit->getStatus()
+            };
+            history.push(rec);
+
+            // execute delivery and capture distance and battery levels
+            double dist = unit->distanceTo(ord.x, ord.y);
+            double oldBatt = unit->getBattery(); // capture battery before delivery
+            unit->completeDelivery(ord.x, ord.y, ord.weight); // execute delivery
+            double newBatt = unit->getBattery();
+
+            totalDistance += dist;
+            assignedCount++;
+
+            ostringstream oss;
+            oss << fixed << setprecision(1); // format numbers to 1 decimal place
+            oss << "Order " << ord.orderID << ": " << unit->type() << " " << unit->getID()
+                << " (" << unit->getName() << ") distance " << dist
+                << " battery " << oldBatt << " -> " << newBatt;
+            appendLog(logFile, oss.str()); // log the assignment
+        } 
+        else {
+            //move unassigned order to retry queue and log it
+            retry.enqueue(ord);
+            retryMovedCount++;
+
+            ostringstream oss;
+            oss << "Order " << ord.orderID << ": no unit available, moved to retry queue";
+            appendLog(logFile, oss.str());
+        }
+    }
+
+    //print and append batch summary line with 1 decimal place formatting
+    ostringstream summary;
+    summary << fixed << setprecision(1);
+    summary << "Processed " << totalProcessed << " orders (priority): " << assignedCount << " assigned, " << retryMovedCount << " moved to retry queue. Distance flown: " << totalDistance;
+    appendLog(logFile, summary.str());
+}
