@@ -12,7 +12,7 @@ using namespace std;
 
 DeliveryUnit::DeliveryUnit()
 {
-    // TODO: the Part I defaults [done]
+    //sets every member to its default value
     name = ""; 
     ID = -1;
     model = ""; 
@@ -37,7 +37,7 @@ int DeliveryUnit::getDeliveriesCompleted() const { return deliveriesCompleted; }
 
 int DeliveryUnit::getPosition(int index) const
 {
-    // TODO: as in Part I [done]
+    //returns the x (index 0) or y (index 1) coordinate and -1 for any other index
     if(index == 0){      
         return position[0];
     }else if(index == 1){
@@ -54,6 +54,7 @@ void DeliveryUnit::setName(const string& n) {
 }
 
 bool DeliveryUnit::setID(int id) { 
+    //valid when the ID is greater than 0
     if(id > 0){      
         ID = id;
         return true;
@@ -63,15 +64,17 @@ bool DeliveryUnit::setID(int id) {
 }
 
 bool DeliveryUnit::setBattery(double b) { 
+    //valid when the battery is between 0 and 100 (inclusive)
     if(b >= 0 && b <= 100){ 
         battery = b;
         return true;
     }
-    cout << "Error: battery value must be between 0 and 100" << endl; // Any battery level outside of the bounds gets an error message
+    cout << "Error: battery value must be between 0 and 100" << endl;
     return false; 
 }
 
 bool DeliveryUnit::setMaxPayload(double p) {
+    //valid when 0 < p <= MAX_PAYLOAD_LIMIT
     if(p > 0 && p <= MAX_PAYLOAD_LIMIT){ 
         maxPayload = p;
         return true;
@@ -81,6 +84,7 @@ bool DeliveryUnit::setMaxPayload(double p) {
 }
 
 bool DeliveryUnit::setPosition(int index, int value) {
+    //valid when the index is 0 or 1 and the coordinate is not negative
     if((index == 0 || index == 1) && value >= 0){ 
         position[index] = value;
         return true;
@@ -90,6 +94,7 @@ bool DeliveryUnit::setPosition(int index, int value) {
 }
 
 bool DeliveryUnit::setStatus(const string& s) {
+    //valid statuses are IDLE, CHARGING, and MAINTENANCE
     if(s == "IDLE" || s == "CHARGING" || s == "MAINTENANCE"){
         status = s;
         return true;
@@ -101,7 +106,7 @@ bool DeliveryUnit::setStatus(const string& s) {
 // ---------- Shared behaviour ----------
 double DeliveryUnit::distanceTo(int x, int y) const
 {
-    // TODO [done]
+    //straight-line distance from the unit's current position to (x, y)
     double dx = x - position[0];      
     double dy = y - position[1];
     return sqrt((dx * dx) + (dy * dy));
@@ -109,7 +114,7 @@ double DeliveryUnit::distanceTo(int x, int y) const
 
 bool DeliveryUnit::canDeliver(int x, int y, double weight) const
 {
-    // TODO: as in Part I, but call the virtual batteryNeeded so each unit type uses its own formula
+    //call the virtual batteryNeeded so each unit type uses its own formula
     if(status == "IDLE" && weight <= maxPayload && battery - batteryNeeded(x, y, weight) >= SAFETY_RESERVE){
         return true;
     }                
@@ -118,7 +123,7 @@ bool DeliveryUnit::canDeliver(int x, int y, double weight) const
 
 void DeliveryUnit::completeDelivery(int x, int y, double weight)
 {
-    // TODO: as in Part I [done]
+    //computes the battery and counts the delivery, if a unit drops below LOW_BATTERY, it goes to charging
     battery = battery - batteryNeeded(x, y, weight); 
     position[0] = x;
     position[1] = y;
@@ -130,11 +135,12 @@ void DeliveryUnit::completeDelivery(int x, int y, double weight)
 
 void DeliveryUnit::undoDelivery(double oldBattery, int oldX, int oldY, const string& oldStatus)
 {
-    // TODO: restore battery, position, and status; deliveriesCompleted goes down by 1 (never below 0) [done]
+    //restores the old battery, position, and status
     battery = oldBattery;
     position[0] = oldX;
     position[1] = oldY;
     status = oldStatus;
+    //deliveriesCompleted goes down by 1 (never below 0)
     if(deliveriesCompleted > 0){
         deliveriesCompleted--;
     }
@@ -142,7 +148,6 @@ void DeliveryUnit::undoDelivery(double oldBattery, int oldX, int oldY, const str
 
 void DeliveryUnit::display() const
 {
-    // TODO: print [type()] and every member with a label [done]
     cout << "[" << type() << "]" << endl;
     cout << "Name: " << name << endl; 
     cout << "ID: " << ID << endl;

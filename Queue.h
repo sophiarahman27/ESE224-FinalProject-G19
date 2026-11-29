@@ -26,7 +26,7 @@ public:
 
     ~Queue()
     {
-        // TODO: free every node (hint: clear())
+        //free every node using clear function
         clear();
     }
 
@@ -36,7 +36,7 @@ public:
 
     void enqueue(const T& item)
     {
-        // TODO: add a new node at the back
+        //adds a new node at the back
         Node* n = new Node;
         n->data = item;
         n->next = nullptr;
@@ -54,7 +54,7 @@ public:
 
     bool dequeue(T& item)
     {
-        // TODO: remove the front node, copy its data into item, return true; false if empty
+        //removes the front node, copies its data into item and returns true; false if empty
         if(isEmpty()){
             return false;
         }
@@ -74,7 +74,7 @@ public:
 
     bool front(T& item) const
     {
-        // TODO: copy the front data into item without removing it
+        //copies the front data into item without removing it
         if(isEmpty()){
             return false;
         }
@@ -87,7 +87,7 @@ public:
 
     void clear()
     {
-        // TODO: remove every node
+        //removes every node
         while(!isEmpty()){
             Node* temp = frontNode;
             frontNode = frontNode->next;

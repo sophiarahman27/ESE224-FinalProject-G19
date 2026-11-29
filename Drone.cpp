@@ -11,7 +11,6 @@ Drone::Drone() : DeliveryUnit() {}
 Drone::Drone(const string& n, int id, const string& m, double b, double p, int x, int y, const string& s)
     : DeliveryUnit()
 {
-    // TODO: set every member through its mutator (Section 3.3)
     setName(n); 
     setID(id);
     setModel(m);
@@ -24,7 +23,7 @@ Drone::Drone(const string& n, int id, const string& m, double b, double p, int x
 
 bool Drone::setModel(const string& m)
 {
-    // TODO: valid when m is Kestrel, Falcon, or Condor
+    //valid when m is Kestrel, Falcon, or Condor
     if(m == "Kestrel" || m == "Falcon" || m == "Condor"){ 
         model = m;
         return true;
@@ -35,7 +34,6 @@ bool Drone::setModel(const string& m)
 
 double Drone::batteryNeeded(int x, int y, double weight) const
 {
-    // TODO: distance x BATTERY_PER_UNIT x (1 + PAYLOAD_FACTOR x weight)
     return distanceTo(x, y) * BATTERY_PER_UNIT * (1 + PAYLOAD_FACTOR * weight); 
 }
 
