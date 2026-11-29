@@ -199,7 +199,7 @@ int main()
             }
 
             //ask for the rest of the attributes and validate
-            cout << "Enter name, ID, model, battery, maxPayload, x, y, status: ";
+            cout << "Enter name, ID, model, battery, maxPayload, x, y, status after pressing ENTER (newline input): ";
             if (!(cin >> name >> id >> model >> battery >> maxPayload >> x >> y >> status)) {
                 cout << "Invalid input format." << endl;
                 clearBadInput();
@@ -220,7 +220,7 @@ int main()
 
             //if any attribute is invalid, delete the unit and break
             if (!valid) {
-                cout << "Unit rejected due to invalid attribute values." << endl;
+                cout << "Unit rejected due to invalid value" << endl;
                 delete unit;
                 break;
             }
