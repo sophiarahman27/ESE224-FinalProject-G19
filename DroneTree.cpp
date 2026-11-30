@@ -154,6 +154,8 @@ void DroneTree::inOrderHelper(TreeNode* node) const {
     cout << node->unit->getID() << " ";    //node
     inOrderHelper(node->right);            //right
 }
+
+//EDITED FOR BONUS
 void DroneTree::preOrderHelper(TreeNode* node) const {
     if (node == nullptr)
     {
@@ -161,8 +163,8 @@ void DroneTree::preOrderHelper(TreeNode* node) const {
     }
 
     cout << node->unit->getID() << " ";    //node
-    preOrderHelper(node->left);             //left
-    preOrderHelper(node->right);            //right
+    inOrderHelper(node->left);             //left
+    inOrderHelper(node->right);            //right
 }
 void DroneTree::postOrderHelper(TreeNode* node) const {
     if (node == nullptr)
@@ -170,8 +172,8 @@ void DroneTree::postOrderHelper(TreeNode* node) const {
         return;
     }
 
-    postOrderHelper(node->left);             //left
-    postOrderHelper(node->right);            //right
+    inOrderHelper(node->left);             //left
+    inOrderHelper(node->right);            //right
     cout << node->unit->getID() << " ";    //node
 }
 
@@ -198,3 +200,49 @@ int DroneTree::heightHelper(TreeNode* node) const
 }
 
 int DroneTree::size() const { return count; }
+
+//BONUS!!
+
+void DroneTree::storeInOrderHelper(TreeNode* node, DeliveryUnit** arr, int& idx) const {
+    if (node == nullptr) {
+        return;
+    }
+
+    //in-order traversal to store units in ascending ID order
+    storeInOrderHelper(node->left, arr, idx); //call helper
+    arr[idx++] = node->unit;                //store unit pointer in array and increment index
+    storeInOrderHelper(node->right, arr, idx);
+}
+
+DroneTree::TreeNode* DroneTree::buildBalancedHelper(DeliveryUnit** arr, int low, int high) {
+    if (low > high) {
+        return nullptr;
+    }
+
+    //pick midpoint as root to ensure balanced tree
+    int mid = low + (high - low) / 2;
+    TreeNode* node = new TreeNode{arr[mid], nullptr, nullptr};
+
+    //recursively build left and right subtrees
+    node->left = buildBalancedHelper(arr, low, mid - 1);
+    node->right = buildBalancedHelper(arr, mid + 1, high);
+    return node;
+}
+
+void DroneTree::rebuildBalanced() {
+    if (count <= 1) {
+        return; // empty or single-node tree is already balanced
+    }
+
+    //store units in ascending ID order in a temporary array
+    DeliveryUnit** arr = new DeliveryUnit*[count];
+    int idx = 0;
+    storeInOrderHelper(root, arr, idx);
+
+    //delete old tree nodes (but not the units themselves)
+    destroy(root);
+
+    //rebuild a balanced tree from the sorted array of units
+    root = buildBalancedHelper(arr, 0, count - 1);
+    delete[] arr;
+}

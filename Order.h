@@ -15,6 +15,12 @@ struct Order
     int x;
     int y;
     double weight;
+
+    //BONUS
+    //overload < operator to compare orders by weight for the priority queue
+    bool operator<(const Order& other) const {
+        return weight < other.weight;
+    }
 };
 
 // Everything needed to undo one dispatch

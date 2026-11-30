@@ -31,6 +31,10 @@ private:
     int heightHelper(TreeNode* node) const;
     void destroy(TreeNode* node);
 
+    //BONUS
+    void storeInOrderHelper(TreeNode* node, DeliveryUnit** arr, int& idx) const; //collect units in ascending ID order
+    TreeNode* buildBalancedHelper(DeliveryUnit** arr, int low, int high);  //builds minimum height BST from sorted array of units
+
 public:
     DroneTree();
     ~DroneTree();
@@ -45,6 +49,9 @@ public:
     void postOrder() const;
     int height() const;                                // empty tree = 0, one node = 1
     int size() const;
+
+    //BONUS
+    void rebuildBalanced();
 };
 
 #endif
