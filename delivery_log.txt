@@ -18,11 +18,13 @@ Order 5017: Drone 417 (Arrow) distance 4.5 battery 50.7 -> 36.8
 Order 5018: Heavy 188 (Hercules) distance 7.1 battery 71.3 -> 35.3
 Processed 18 orders: 14 assigned, 4 moved to retry queue. Distance flown: 72.8
 Undo order 5018: Heavy 188 (Hercules) restored to battery 71.3 at (5, 9) IDLE, order moved to retry queue
+Undo order 5017: Drone 417 (Arrow) restored to battery 50.7 at (16, 6) IDLE, order moved to retry queue
 Recharged 4 units to 100%.
-Retrying 5 orders.
+Retrying 6 orders.
 Order 5008: Heavy 497 (Mammoth) distance 14.4 battery 100.0 -> 44.0
 Order 5011: no unit available, moved to retry queue
 Order 5012: Drone 947 (Vortex) distance 5.8 battery 100.0 -> 72.9
 Order 5014: no unit available, moved to retry queue
 Order 5018: Heavy 188 (Hercules) distance 7.1 battery 71.3 -> 35.3
-Processed 5 orders: 3 assigned, 2 moved to retry queue. Distance flown: 27.3
+Order 5017: Drone 417 (Arrow) distance 4.5 battery 50.7 -> 36.8
+Processed 6 orders: 4 assigned, 2 moved to retry queue. Distance flown: 31.8
