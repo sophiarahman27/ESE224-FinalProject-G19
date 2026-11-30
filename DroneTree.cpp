@@ -161,8 +161,8 @@ void DroneTree::preOrderHelper(TreeNode* node) const {
     }
 
     cout << node->unit->getID() << " ";    //node
-    inOrderHelper(node->left);             //left
-    inOrderHelper(node->right);            //right
+    preOrderHelper(node->left);             //left
+    preOrderHelper(node->right);            //right
 }
 void DroneTree::postOrderHelper(TreeNode* node) const {
     if (node == nullptr)
@@ -170,8 +170,8 @@ void DroneTree::postOrderHelper(TreeNode* node) const {
         return;
     }
 
-    inOrderHelper(node->left);             //left
-    inOrderHelper(node->right);            //right
+    postOrderHelper(node->left);             //left
+    postOrderHelper(node->right);            //right
     cout << node->unit->getID() << " ";    //node
 }
 
